@@ -316,10 +316,6 @@ function App() {
     setIsResetDialogOpen(true);
   }
 
-  function toggleTheme() {
-    setTheme((current) => (current === "dark" ? "light" : "dark"));
-  }
-
   function changeStartingAmount(id: StartingTokenId, value: string) {
     const token = startingTokenTypes.find((item) => item.id === id)!;
     const amount = value === "" ? 0 : Math.floor(Number(value));
@@ -414,20 +410,24 @@ function App() {
           </span>
         </a>
         <div className="topbar-actions">
-          <button
-            className="theme-toggle"
-            type="button"
-            onClick={toggleTheme}
-            aria-label={`Cambiar a tema ${theme === "dark" ? "claro" : "oscuro"}`}
-            aria-pressed={theme === "dark"}
-            title={`Cambiar a tema ${theme === "dark" ? "claro" : "oscuro"}`}>
-            {theme === "dark" ? (
+          <div className="theme-toggle" role="group" aria-label="Theme">
+            <button
+              className="theme-option"
+              type="button"
+              onClick={() => setTheme("light")}
+              aria-pressed={theme === "light"}>
               <Sun size={16} aria-hidden="true" />
-            ) : (
+              <span>Light</span>
+            </button>
+            <button
+              className="theme-option"
+              type="button"
+              onClick={() => setTheme("dark")}
+              aria-pressed={theme === "dark"}>
               <Moon size={16} aria-hidden="true" />
-            )}
-            <span>{theme === "dark" ? "Claro" : "Oscuro"}</span>
-          </button>
+              <span>Dark</span>
+            </button>
+          </div>
           <button
             className="reset-button"
             type="button"
